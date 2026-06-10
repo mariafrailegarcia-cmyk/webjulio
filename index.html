@@ -3,269 +3,260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JULIO — Moda Masculina de Lujo | Nueva Apertura</title>
-  <meta name="description" content="JULIO: la nueva casa de moda masculina. Sastrería contemporánea, materiales nobles y atención personalizada. Descubre nuestra colección inaugural." />
+  <title>JULIO — Moda Masculina de Lujo | Prada, Gucci, Zegna</title>
+  <meta name="description" content="JULIO: boutique multimarca de moda masculina de lujo. Prada, Gucci, Saint Laurent, Zegna y más. Nueva apertura — descubre la selección de temporada." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Barra de anuncio -->
-  <div class="announcement">
-    <p>GRAN APERTURA — 15% de bienvenida en tu primera compra con el código <strong>JULIO15</strong></p>
-  </div>
-
-  <!-- Navegación -->
+  <!-- Cabecera -->
   <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#" class="logo">JULIO</a>
-      <ul class="nav-links">
-        <li><a href="#coleccion">Colección</a></li>
-        <li><a href="#esencia">La Casa</a></li>
-        <li><a href="#destacados">Destacados</a></li>
-        <li><a href="#visita">Visítanos</a></li>
-      </ul>
-      <a href="#newsletter" class="btn btn-outline btn-small">Acceso anticipado</a>
-      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span>
+    <div class="header-side header-left">
+      <button class="icon-link menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h10"/></svg>
+        <span>Menú</span>
       </button>
+      <button class="icon-link" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Buscar</span>
+      </button>
+    </div>
+
+    <a href="#" class="logo">JULIO</a>
+
+    <div class="header-side header-right">
+      <a href="#contacto" class="icon-link text-only"><span>Contacto</span></a>
+      <a href="#" class="icon-link" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.5-9-9c-1.2-2.8.5-6 3.5-6 2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5c3 0 4.7 3.2 3.5 6-2 4.5-9 9-7 9z" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="icon-link" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 4-5 7-5s6 1.5 7 5"/></svg>
+      </a>
+      <a href="#" class="icon-link" aria-label="Cesta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </a>
+    </div>
+
+    <!-- Menú desplegable móvil / panel -->
+    <nav class="menu-panel" id="menuPanel">
+      <ul>
+        <li><a href="#seleccion">Novedades</a></li>
+        <li><a href="#marcas">Marcas</a></li>
+        <li><a href="#categorias">Sastrería</a></li>
+        <li><a href="#categorias">Casual</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
     </nav>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg" role="img" aria-label="Hombre con traje de sastrería contemporánea"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content container">
-      <p class="eyebrow reveal">Nueva apertura · Colección inaugural 2026</p>
-      <h1 class="reveal">La elegancia no se hereda.<br /><em>Se elige.</em></h1>
-      <p class="hero-sub reveal">Sastrería contemporánea y prêt-à-porter masculino con materiales nobles, corte impecable y precios honestos para el hombre que sabe lo que quiere.</p>
-      <div class="hero-actions reveal">
-        <a href="#coleccion" class="btn btn-primary">Descubrir la colección</a>
-        <a href="#esencia" class="btn btn-ghost">Conocer la casa</a>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <span></span>
-    </div>
-  </section>
-
-  <!-- Marquee de valores -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Lana merino italiana</span><span>·</span>
-      <span>Algodón egipcio</span><span>·</span>
-      <span>Piel de curtido vegetal</span><span>·</span>
-      <span>Confección europea</span><span>·</span>
-      <span>Arreglos de sastre incluidos</span><span>·</span>
-      <span>Lana merino italiana</span><span>·</span>
-      <span>Algodón egipcio</span><span>·</span>
-      <span>Piel de curtido vegetal</span><span>·</span>
-      <span>Confección europea</span><span>·</span>
-      <span>Arreglos de sastre incluidos</span><span>·</span>
-    </div>
-  </div>
-
-  <!-- Colecciones -->
-  <section class="section" id="coleccion">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Colección inaugural</p>
-        <h2>Tres líneas. Una sola idea: vestir bien sin esfuerzo.</h2>
-      </div>
-      <div class="grid-3">
-        <a href="#" class="card reveal">
-          <div class="card-img card-img-1"></div>
-          <div class="card-body">
-            <h3>Sastrería</h3>
-            <p>Trajes y americanas de corte contemporáneo en lana merino y mezclas de lino. Del despacho a la cena, sin cambiarse.</p>
-            <span class="card-link">Explorar línea →</span>
-          </div>
-        </a>
-        <a href="#" class="card reveal">
-          <div class="card-img card-img-2"></div>
-          <div class="card-body">
-            <h3>Esenciales</h3>
-            <p>Camisas, polos y punto fino que elevan el día a día. Las piezas que te pondrás cien veces y seguirán impecables.</p>
-            <span class="card-link">Explorar línea →</span>
-          </div>
-        </a>
-        <a href="#" class="card reveal">
-          <div class="card-img card-img-3"></div>
-          <div class="card-body">
-            <h3>Accesorios</h3>
-            <p>Cinturones, marroquinería y calzado en piel de curtido vegetal. Los detalles que distinguen un buen conjunto de uno memorable.</p>
-            <span class="card-link">Explorar línea →</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- La Casa / Esencia -->
-  <section class="section section-dark" id="esencia">
-    <div class="container split">
-      <div class="split-img reveal" role="img" aria-label="Detalle de tejido y confección artesanal"></div>
-      <div class="split-text">
-        <p class="eyebrow reveal">La Casa</p>
-        <h2 class="reveal">Lujo sin teatro.<br />Calidad sin letra pequeña.</h2>
-        <p class="reveal">JULIO nace de una convicción sencilla: el buen vestir masculino no debería exigir ni una fortuna ni un máster en moda. Seleccionamos tejidos de las mejores hilaturas europeas, trabajamos con talleres de confección con décadas de oficio y eliminamos todo lo que no aporta: logotipos estridentes, colecciones desechables, precios inflados.</p>
-        <ul class="checklist reveal">
-          <li>Tejidos certificados de hilaturas italianas y portuguesas</li>
-          <li>Producción europea en tiradas limitadas</li>
-          <li>Asesoría de estilo y arreglos de sastre incluidos en tienda</li>
-          <li>Garantía de reparación de por vida en marroquinería</li>
-        </ul>
-        <a href="#visita" class="btn btn-gold reveal">Reservar cita de asesoría</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Productos destacados -->
-  <section class="section" id="destacados">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Selección del director creativo</p>
-        <h2>Piezas destacadas de la apertura</h2>
-      </div>
-      <div class="grid-4">
-        <article class="product reveal">
-          <div class="product-img product-img-1"><span class="tag">Nuevo</span></div>
-          <h3>Americana Bardi</h3>
-          <p class="product-meta">Lana merino · Azul tinta</p>
-          <p class="product-price">295 €</p>
-        </article>
-        <article class="product reveal">
-          <div class="product-img product-img-2"><span class="tag">Más vendido</span></div>
-          <h3>Camisa Oxford Roma</h3>
-          <p class="product-meta">Algodón egipcio · Blanco roto</p>
-          <p class="product-price">89 €</p>
-        </article>
-        <article class="product reveal">
-          <div class="product-img product-img-3"></div>
-          <h3>Pantalón Sartoria</h3>
-          <p class="product-meta">Lana fría · Gris piedra</p>
-          <p class="product-price">135 €</p>
-        </article>
-        <article class="product reveal">
-          <div class="product-img product-img-4"><span class="tag">Edición limitada</span></div>
-          <h3>Cinturón Toscana</h3>
-          <p class="product-meta">Piel curtido vegetal · Coñac</p>
-          <p class="product-price">75 €</p>
-        </article>
-      </div>
-      <div class="center reveal">
-        <a href="#" class="btn btn-primary">Ver toda la colección</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cifras / confianza -->
-  <section class="stats">
-    <div class="container grid-3-flat">
-      <div class="stat reveal">
-        <p class="stat-num">100%</p>
-        <p class="stat-label">Confección europea</p>
-      </div>
-      <div class="stat reveal">
-        <p class="stat-num">30 días</p>
-        <p class="stat-label">Devolución sin preguntas</p>
-      </div>
-      <div class="stat reveal">
-        <p class="stat-num">De por vida</p>
-        <p class="stat-label">Garantía en marroquinería</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cita -->
-  <section class="quote-section">
-    <div class="container">
-      <blockquote class="reveal">
-        «Un hombre bien vestido no llama la atención.<br />La sostiene.»
-      </blockquote>
-      <p class="quote-author reveal">— Julio, fundador</p>
-    </div>
-  </section>
-
-  <!-- Visítanos -->
-  <section class="section section-dark" id="visita">
-    <div class="container split split-reverse">
-      <div class="split-text">
-        <p class="eyebrow reveal">La boutique</p>
-        <h2 class="reveal">Ven a conocernos.<br />El café lo ponemos nosotros.</h2>
-        <p class="reveal">Nuestra boutique acaba de abrir sus puertas. Pide cita y uno de nuestros asesores te ayudará a construir un fondo de armario a tu medida — sin prisas y sin compromiso.</p>
-        <div class="info-rows reveal">
-          <div class="info-row">
-            <span class="info-label">Dirección</span>
-            <span>Calle Serrano 48, Madrid</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Horario</span>
-            <span>Lun–Sáb · 10:00–21:00</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Cita previa</span>
-            <span>citas@juliomenswear.com</span>
-          </div>
+  <!-- Hero carrusel -->
+  <section class="hero" id="hero">
+    <div class="slides">
+      <div class="slide slide-1 active">
+        <div class="slide-content">
+          <p class="slide-eyebrow">La Selección Digital</p>
+          <h1 class="slide-title">Días de Verano</h1>
+          <a href="#seleccion" class="slide-link">Para él</a>
         </div>
-        <a href="mailto:citas@juliomenswear.com" class="btn btn-gold reveal">Reservar cita</a>
       </div>
-      <div class="split-img split-img-store reveal" role="img" aria-label="Interior de la boutique JULIO"></div>
+      <div class="slide slide-2">
+        <div class="slide-content">
+          <p class="slide-eyebrow">Nueva apertura</p>
+          <h1 class="slide-title">Bienvenido a JULIO</h1>
+          <a href="#marcas" class="slide-link">Descubrir las marcas</a>
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-content">
+          <p class="slide-eyebrow">Edición exclusiva online</p>
+          <h1 class="slide-title">Sastrería de Autor</h1>
+          <a href="#categorias" class="slide-link">Ver la colección</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-controls">
+      <div class="dots">
+        <button class="dot active" aria-label="Diapositiva 1" data-slide="0"></button>
+        <button class="dot" aria-label="Diapositiva 2" data-slide="1"></button>
+        <button class="dot" aria-label="Diapositiva 3" data-slide="2"></button>
+      </div>
+      <button class="hero-next" aria-label="Siguiente diapositiva">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <button class="hero-pause" aria-label="Pausar carrusel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5v14M15 5v14"/></svg>
+    </button>
+  </section>
+
+  <!-- Selección -->
+  <section class="edit" id="seleccion">
+    <p class="edit-intro">La ligereza y las texturas puras definen la esencia del verano en la nueva
+      selección de JULIO, con una edición exclusiva online de las grandes casas.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="novedades" role="tab" aria-selected="true">Novedades</button>
+      <button class="tab" data-tab="iconos" role="tab" aria-selected="false">Iconos</button>
+    </div>
+
+    <div class="product-grid" id="grid-novedades">
+      <a href="#" class="product">
+        <div class="product-img bg-blue"><span class="product-visual visual-jacket"></span></div>
+        <p class="product-brand">Prada</p>
+        <p class="product-name">Americana de algodón y lino</p>
+        <p class="product-price">1.450 €</p>
+      </a>
+      <a href="#" class="product">
+        <div class="product-img bg-pink"><span class="product-visual visual-polo"></span></div>
+        <p class="product-brand">Zegna</p>
+        <p class="product-name">Polo de punto de seda</p>
+        <p class="product-price">490 €</p>
+      </a>
+      <a href="#" class="product">
+        <div class="product-img bg-pink"><span class="product-visual visual-hat"></span></div>
+        <p class="product-brand">Gucci</p>
+        <p class="product-name">Sombrero de rafia con banda</p>
+        <p class="product-price">390 €</p>
+      </a>
+      <a href="#" class="product">
+        <div class="product-img bg-blue"><span class="product-visual visual-sandal"></span></div>
+        <p class="product-brand">Saint Laurent</p>
+        <p class="product-name">Sandalia de piel trenzada</p>
+        <p class="product-price">520 €</p>
+      </a>
+    </div>
+
+    <div class="product-grid hidden" id="grid-iconos">
+      <a href="#" class="product">
+        <div class="product-img bg-sand"><span class="product-visual visual-bag"></span></div>
+        <p class="product-brand">Prada</p>
+        <p class="product-name">Bolso tote Saffiano</p>
+        <p class="product-price">2.300 €</p>
+      </a>
+      <a href="#" class="product">
+        <div class="product-img bg-blue"><span class="product-visual visual-loafer"></span></div>
+        <p class="product-brand">Gucci</p>
+        <p class="product-name">Mocasín Horsebit de piel</p>
+        <p class="product-price">790 €</p>
+      </a>
+      <a href="#" class="product">
+        <div class="product-img bg-sand"><span class="product-visual visual-belt"></span></div>
+        <p class="product-brand">Saint Laurent</p>
+        <p class="product-name">Cinturón de piel con hebilla</p>
+        <p class="product-price">425 €</p>
+      </a>
+      <a href="#" class="product">
+        <div class="product-img bg-pink"><span class="product-visual visual-glasses"></span></div>
+        <p class="product-brand">Prada</p>
+        <p class="product-name">Gafas de sol acetato negro</p>
+        <p class="product-price">340 €</p>
+      </a>
+    </div>
+
+    <div class="edit-cta">
+      <a href="#" class="text-btn">Ver toda la selección</a>
+    </div>
+  </section>
+
+  <!-- Marcas -->
+  <section class="brands" id="marcas">
+    <p class="brands-eyebrow">Las casas</p>
+    <ul class="brands-list">
+      <li>PRADA</li>
+      <li>GUCCI</li>
+      <li>SAINT LAURENT</li>
+      <li>ZEGNA</li>
+      <li>LOEWE</li>
+      <li>BOTTEGA VENETA</li>
+    </ul>
+    <p class="brands-note">Distribuidor autorizado. Selección curada cada temporada por nuestro equipo de compras en Milán y París.</p>
+  </section>
+
+  <!-- Categorías -->
+  <section class="categories" id="categorias">
+    <a href="#" class="category category-1">
+      <div class="category-content">
+        <h2>Sastrería</h2>
+        <span class="slide-link">Comprar ahora</span>
+      </div>
+    </a>
+    <a href="#" class="category category-2">
+      <div class="category-content">
+        <h2>Casual</h2>
+        <span class="slide-link">Comprar ahora</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Servicios -->
+  <section class="services">
+    <div class="service">
+      <p class="service-title">Envío express 24/48 h</p>
+      <p>Gratuito en todos los pedidos. Devolución sin coste en 30 días.</p>
+    </div>
+    <div class="service">
+      <p class="service-title">Autenticidad garantizada</p>
+      <p>Producto 100% original de cada casa, con certificado y embalaje oficial.</p>
+    </div>
+    <div class="service">
+      <p class="service-title">Personal shopper online</p>
+      <p>Asesoría de estilo gratuita por chat o videollamada, sin compromiso.</p>
     </div>
   </section>
 
   <!-- Newsletter -->
-  <section class="newsletter" id="newsletter">
-    <div class="container narrow center">
-      <p class="eyebrow reveal">Círculo JULIO</p>
-      <h2 class="reveal">Acceso anticipado a nuevas colecciones</h2>
-      <p class="reveal">Únete y recibe un 15% de bienvenida, invitaciones a eventos privados de la boutique y acceso 48 h antes a cada lanzamiento. Sin spam: una carta al mes, escrita por nosotros.</p>
-      <form class="newsletter-form reveal" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Bienvenido al Círculo ✓'; this.querySelector('input').value='';">
-        <input type="email" placeholder="tu@email.com" required aria-label="Tu correo electrónico" />
-        <button type="submit" class="btn btn-gold">Unirme</button>
-      </form>
-      <p class="fine-print reveal">Al suscribirte aceptas nuestra política de privacidad. Date de baja cuando quieras.</p>
-    </div>
+  <section class="newsletter" id="contacto">
+    <h2>Sea el primero en descubrir cada llegada</h2>
+    <p>Novedades de Prada, Gucci, Zegna y más — además de acceso anticipado a ventas privadas.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Suscrito ✓'; this.querySelector('input').value='';">
+      <input type="email" placeholder="Dirección de correo electrónico" required aria-label="Correo electrónico" />
+      <button type="submit">Suscribirme</button>
+    </form>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-grid">
+    <div class="footer-cols">
       <div>
-        <p class="logo footer-logo">JULIO</p>
-        <p class="footer-tagline">Moda masculina de lujo accesible.<br />Madrid, desde 2026.</p>
-      </div>
-      <div>
-        <p class="footer-head">Tienda</p>
-        <ul>
-          <li><a href="#coleccion">Sastrería</a></li>
-          <li><a href="#coleccion">Esenciales</a></li>
-          <li><a href="#coleccion">Accesorios</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="footer-head">La Casa</p>
-        <ul>
-          <li><a href="#esencia">Nuestra historia</a></li>
-          <li><a href="#visita">Boutique</a></li>
-          <li><a href="#newsletter">Círculo JULIO</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="footer-head">Ayuda</p>
+        <p class="footer-head">Servicios</p>
         <ul>
           <li><a href="#">Envíos y devoluciones</a></li>
           <li><a href="#">Guía de tallas</a></li>
-          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Seguimiento de pedido</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Empresa</p>
+        <ul>
+          <li><a href="#marcas">Nuestras marcas</a></li>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Legal</p>
+        <ul>
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Atención al cliente</p>
+        <ul>
+          <li><a href="mailto:hola@juliostore.com">hola@juliostore.com</a></li>
+          <li><a href="#">Chat en directo</a></li>
+          <li>Lun–Vie · 9:00–19:00</li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>© 2026 JULIO Menswear. Todos los derechos reservados.</p>
-      <p><a href="#">Privacidad</a> · <a href="#">Términos</a> · <a href="#">Cookies</a></p>
+    <div class="footer-bottom">
+      <p class="logo footer-logo">JULIO</p>
+      <p>© 2026 JULIO Boutique. Todos los derechos reservados.</p>
     </div>
   </footer>
 

@@ -1,42 +1,89 @@
-// Activa las animaciones solo cuando hay JS disponible
-document.documentElement.classList.add("js");
+// ---------- Carrusel del hero ----------
+const hero = document.getElementById("hero");
+const slides = hero.querySelectorAll(".slide");
+const dots = hero.querySelectorAll(".dot");
+const nextBtn = hero.querySelector(".hero-next");
+const pauseBtn = hero.querySelector(".hero-pause");
 
-// Animaciones de aparición al hacer scroll
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+let current = 0;
+let playing = true;
+let timer = null;
+
+function goTo(index) {
+  slides[current].classList.remove("active");
+  dots[current].classList.remove("active");
+  current = (index + slides.length) % slides.length;
+  slides[current].classList.add("active");
+  dots[current].classList.add("active");
+  hero.dataset.slide = current;
+}
+
+function startAutoplay() {
+  timer = setInterval(() => goTo(current + 1), 5000);
+}
+function stopAutoplay() {
+  clearInterval(timer);
+}
+
+nextBtn.addEventListener("click", () => {
+  goTo(current + 1);
+  if (playing) { stopAutoplay(); startAutoplay(); }
+});
+
+dots.forEach((dot) =>
+  dot.addEventListener("click", () => {
+    goTo(Number(dot.dataset.slide));
+    if (playing) { stopAutoplay(); startAutoplay(); }
+  })
 );
 
-document.querySelectorAll(".reveal").forEach((el, i) => {
-  el.style.transitionDelay = `${(i % 4) * 80}ms`;
-  observer.observe(el);
+pauseBtn.addEventListener("click", () => {
+  playing = !playing;
+  if (playing) {
+    startAutoplay();
+    pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5v14M15 5v14"/></svg>';
+    pauseBtn.setAttribute("aria-label", "Pausar carrusel");
+  } else {
+    stopAutoplay();
+    pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>';
+    pauseBtn.setAttribute("aria-label", "Reanudar carrusel");
+  }
 });
 
-// Sombra del header al hacer scroll
-const header = document.getElementById("header");
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 10);
-}, { passive: true });
+startAutoplay();
 
-// Menú móvil
-const toggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+// ---------- Pestañas Novedades / Iconos ----------
+const tabs = document.querySelectorAll(".tab");
+const grids = {
+  novedades: document.getElementById("grid-novedades"),
+  iconos: document.getElementById("grid-iconos"),
+};
 
-toggle.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
+tabs.forEach((tab) =>
+  tab.addEventListener("click", () => {
+    tabs.forEach((t) => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    Object.values(grids).forEach((g) => g.classList.add("hidden"));
+    grids[tab.dataset.tab].classList.remove("hidden");
+  })
+);
+
+// ---------- Menú desplegable ----------
+const menuToggle = document.querySelector(".menu-toggle");
+const menuPanel = document.getElementById("menuPanel");
+
+menuToggle.addEventListener("click", () => {
+  const open = menuPanel.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
 });
 
-navLinks.querySelectorAll("a").forEach((link) =>
+menuPanel.querySelectorAll("a").forEach((link) =>
   link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
+    menuPanel.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
   })
 );
