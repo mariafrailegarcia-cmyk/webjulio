@@ -1,76 +1,23 @@
-// ---------- Carrusel del hero ----------
-const hero = document.getElementById("hero");
-const slides = hero.querySelectorAll(".slide");
-const dots = hero.querySelectorAll(".dot");
-const nextBtn = hero.querySelector(".hero-next");
-const pauseBtn = hero.querySelector(".hero-pause");
+// Activa las animaciones solo cuando hay JS disponible
+document.documentElement.classList.add("js");
 
-let current = 0;
-let playing = true;
-let timer = null;
-
-function goTo(index) {
-  slides[current].classList.remove("active");
-  dots[current].classList.remove("active");
-  current = (index + slides.length) % slides.length;
-  slides[current].classList.add("active");
-  dots[current].classList.add("active");
-  hero.dataset.slide = current;
-}
-
-function startAutoplay() {
-  timer = setInterval(() => goTo(current + 1), 5000);
-}
-function stopAutoplay() {
-  clearInterval(timer);
-}
-
-nextBtn.addEventListener("click", () => {
-  goTo(current + 1);
-  if (playing) { stopAutoplay(); startAutoplay(); }
-});
-
-dots.forEach((dot) =>
-  dot.addEventListener("click", () => {
-    goTo(Number(dot.dataset.slide));
-    if (playing) { stopAutoplay(); startAutoplay(); }
-  })
-);
-
-pauseBtn.addEventListener("click", () => {
-  playing = !playing;
-  if (playing) {
-    startAutoplay();
-    pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5v14M15 5v14"/></svg>';
-    pauseBtn.setAttribute("aria-label", "Pausar carrusel");
-  } else {
-    stopAutoplay();
-    pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>';
-    pauseBtn.setAttribute("aria-label", "Reanudar carrusel");
-  }
-});
-
-startAutoplay();
-
-// ---------- Pestañas Novedades / Iconos ----------
-const tabs = document.querySelectorAll(".tab");
-const grids = {
-  novedades: document.getElementById("grid-novedades"),
-  iconos: document.getElementById("grid-iconos"),
-};
-
-tabs.forEach((tab) =>
-  tab.addEventListener("click", () => {
-    tabs.forEach((t) => {
-      t.classList.remove("active");
-      t.setAttribute("aria-selected", "false");
+// ---------- Animaciones de aparición al hacer scroll ----------
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
     });
-    tab.classList.add("active");
-    tab.setAttribute("aria-selected", "true");
-    Object.values(grids).forEach((g) => g.classList.add("hidden"));
-    grids[tab.dataset.tab].classList.remove("hidden");
-  })
+  },
+  { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
 );
+
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 70}ms`;
+  observer.observe(el);
+});
 
 // ---------- Menú desplegable ----------
 const menuToggle = document.querySelector(".menu-toggle");
@@ -86,4 +33,22 @@ menuPanel.querySelectorAll("a").forEach((link) =>
     menuPanel.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
   })
+);
+
+// ---------- Lookbook: arrastrar para desplazar ----------
+const scroller = document.getElementById("lookbookScroll");
+let isDown = false, startX = 0, startScroll = 0;
+
+scroller.addEventListener("pointerdown", (e) => {
+  isDown = true;
+  startX = e.clientX;
+  startScroll = scroller.scrollLeft;
+  scroller.setPointerCapture(e.pointerId);
+});
+scroller.addEventListener("pointermove", (e) => {
+  if (!isDown) return;
+  scroller.scrollLeft = startScroll - (e.clientX - startX);
+});
+["pointerup", "pointercancel"].forEach((ev) =>
+  scroller.addEventListener(ev, () => { isDown = false; })
 );
